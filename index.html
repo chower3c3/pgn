@@ -685,9 +685,9 @@ function CorporateUpgrade(){
 function PricingSection(){
   const rH=useReveal(),rM=useReveal(),rP=useReveal(),rC=useReveal(),rR=useReveal();
   const plans=[
-    {tier:"Monthly",amt:"146",period:"/mo",was:"Regular: $195/mo",save:"Save $49 per month",top:false,desc:"Flexible month-to-month access. A great starting point to experience PGN before committing to a full season.",feats:["Monthly twilight events","Quarterly 18-hole events","Networking events","Member directory access","Exclusive PGN content","Cancel anytime"]},
-    {tier:"Season Pass",amt:"750",period:"Apr–Oct",was:"Regular: $1,000",save:"Best value for the full season",top:false,desc:"Commit to the full golf season and get the most out of every PGN event, from the first twilight round through the year-end tournament.",feats:["All monthly twilight events","All quarterly 18-hole events","Guaranteed tournament invite","Networking events","Member directory access","Exclusive PGN content"]},
-    {tier:"Annual",amt:"1,346",period:"/yr",was:"Regular: $1,795/yr",save:"Save $449 annually",top:true,desc:"Full 12-month membership including off-season simulator outings. The complete PGN experience for those building their network year-round.",feats:["Everything in Season Pass","Off-season outings at Tee Box","Priority event registration","Founding member status","Year-round exclusive content"]},
+    {tier:"Monthly",amt:"146",period:"/mo",was:"Regular: $195/mo",save:"Save $49 every month, for life",top:false,desc:"Flexible month-to-month access. A great starting point to experience PGN before committing to a full season.",feats:["Monthly twilight events","Quarterly 18-hole events","Networking events","Member directory access","Exclusive PGN content","Cancel anytime"]},
+    {tier:"Season Pass",amt:"750",period:"Apr–Oct",was:"Regular: $1,000",save:"Save $250 every season, for life",top:false,desc:"Commit to the full golf season and get the most out of every PGN event, from the first twilight round through the year-end tournament.",feats:["All monthly twilight events","All quarterly 18-hole events","Guaranteed tournament invite","Networking events","Member directory access","Exclusive PGN content"]},
+    {tier:"Annual",amt:"1,346",period:"/yr",was:"Regular: $1,795/yr",save:"Save $449 every year, for life",top:true,desc:"Full 12-month membership including off-season simulator outings. The complete PGN experience for those building their network year-round.",feats:["Everything in Season Pass","Off-season outings at Tee Box","Priority event registration","Founding member status","Year-round exclusive content"]},
   ];
   return(
     <section className="pricing-s" id="pricing">
@@ -702,8 +702,8 @@ function PricingSection(){
           </div>
         </div>
         <div className="promo-bar reveal" ref={rP}>
-          <div><strong>Inaugural Season Discount — 25% Off All Memberships</strong><span>Get in on the ground floor. PGN is only growing, and founding members lock in charter pricing.</span></div>
-          <span className="promo-pill">Limited Time</span>
+          <div><strong>Inaugural Pricing: 25% Off, Locked In for Life</strong><span>Join by December 31, 2026 and keep your founding member rate for as long as you're a member. Starting January 1, new memberships are standard price.</span></div>
+          <span className="promo-pill">Ends Dec 31</span>
         </div>
         <div className="pg reveal" ref={rC}>
           {plans.map(p=>(
@@ -1353,7 +1353,7 @@ function TermsContent(){
   return(
     <div>
       <h1 style={legalStyles.h1}>Terms of Service</h1>
-      <p style={legalStyles.eff}>Effective Date: April 7, 2026 &nbsp;&middot;&nbsp; Last Updated: April 7, 2026</p>
+      <p style={legalStyles.eff}>Effective Date: April 7, 2026 &nbsp;&middot;&nbsp; Last Updated: December 8, 2026</p>
       <div style={legalStyles.divider}/>
 
       <h2 style={legalStyles.h2}>1. Introduction and Acceptance of Terms</h2>
@@ -1374,7 +1374,7 @@ function TermsContent(){
       <ul style={{marginBottom:"14px"}}>
         <li style={legalStyles.li}>Billing: Charged on the date of initial purchase and recurring on the same calendar date each month (e.g., a purchase on April 15 renews on May 15, June 15, etc.)</li>
         <li style={legalStyles.li}>Auto-Renewal: Yes — renews automatically each month until cancelled</li>
-        <li style={legalStyles.li}>Pricing in future months is subject to change and is not guaranteed at any previously offered rate. Price changes will be communicated at least 14 days before the renewal date.</li>
+        <li style={legalStyles.li}>Pricing in future months is subject to change and is not guaranteed at any previously offered rate, except for Founding Members as described in Section 5. Price changes will be communicated at least 14 days before the renewal date.</li>
         <li style={legalStyles.li}>Access: Full membership benefits for the duration of each active monthly period</li>
       </ul>
 
@@ -1383,7 +1383,7 @@ function TermsContent(){
         <li style={legalStyles.li}>Coverage Period: April 1 through October 31 of the applicable season</li>
         <li style={legalStyles.li}>Auto-Renewal: Yes — renews automatically each year on April 1 until cancelled</li>
         <li style={legalStyles.li}>Pre-Renewal Notice: PGN will send a reminder notification at least 14 days before each annual renewal date</li>
-        <li style={legalStyles.li}>Pricing in future seasons is subject to change and is not guaranteed at any previously offered rate</li>
+        <li style={legalStyles.li}>Pricing in future seasons is subject to change and is not guaranteed at any previously offered rate, except for Founding Members as described in Section 5</li>
         <li style={legalStyles.li}>Access: Full membership benefits for the April–October season period</li>
       </ul>
 
@@ -1392,7 +1392,7 @@ function TermsContent(){
         <li style={legalStyles.li}>Billing: Charged on the date of initial purchase and recurring on the same calendar date each year (e.g., a purchase on April 15, 2026 renews on April 15, 2027)</li>
         <li style={legalStyles.li}>Auto-Renewal: Yes — renews automatically each year until cancelled</li>
         <li style={legalStyles.li}>Pre-Renewal Notice: PGN will send a reminder notification at least 14 days before each annual renewal date</li>
-        <li style={legalStyles.li}>Pricing in future years is subject to change and is not guaranteed at any previously offered rate</li>
+        <li style={legalStyles.li}>Pricing in future years is subject to change and is not guaranteed at any previously offered rate, except for Founding Members as described in Section 5</li>
         <li style={legalStyles.li}>Access: Full 12-month membership including off-season simulator outings</li>
       </ul>
 
@@ -1442,20 +1442,17 @@ function TermsContent(){
       <p style={legalStyles.p}>If a payment fails, PGN will attempt to notify you via email. Your membership access may be suspended until payment is successfully processed. PGN reserves the right to terminate a membership for non-payment after reasonable notice.</p>
       <div style={legalStyles.divider}/>
 
-      <h2 style={legalStyles.h2}>5. Inaugural Season Discount</h2>
-      <p style={legalStyles.p}>PGN is currently offering a 25% Inaugural Season Discount on all membership tiers. This discount is available for a limited time and subject to the following terms:</p>
+      <h2 style={legalStyles.h2}>5. Inaugural Season Discount (Founding Member Rate)</h2>
+      <p style={legalStyles.p}>PGN is offering a 25% Inaugural Season Discount on all membership tiers (Monthly, Season Pass, and Annual) for new memberships purchased on or before December 31, 2026. Members who join at the discounted rate ("Founding Members") are subject to the following terms:</p>
 
-      <h3 style={legalStyles.h3}>5.1 Monthly Membership — Discount Terms</h3>
-      <p style={legalStyles.p}>Members who purchase a Monthly Membership at the discounted rate will receive the discounted price on all billing cycles through March 31, 2027. Beginning with the first renewal date on or after April 1, 2027, the membership will automatically renew at the then-current standard rate. PGN will notify affected members of this rate change at least 14 days in advance of the transition.</p>
+      <h3 style={legalStyles.h3}>5.1 Rate Locked for Life</h3>
+      <p style={legalStyles.p}>A Founding Member's discounted rate applies to every renewal of the membership tier originally purchased for as long as that membership remains active and renews without interruption. The Founding Member rate will not increase, even if PGN's standard rates change in the future.</p>
 
-      <h3 style={legalStyles.h3}>5.2 Season Pass — Discount Terms</h3>
-      <p style={legalStyles.p}>The Inaugural Discount applies to one (1) Season Pass transaction only. Season Pass renewals in subsequent seasons will be priced at the then-current standard rate and are not eligible for the Inaugural Discount. Notice of any rate changes will be communicated at least 14 days in advance of the renewal date.</p>
+      <h3 style={legalStyles.h3}>5.2 Loss of Founding Member Rate</h3>
+      <p style={legalStyles.p}>The Founding Member rate ends permanently if the membership is cancelled, lapses due to non-payment, or is otherwise terminated. A former member who later rejoins will pay the then-current standard rate. A Founding Member who changes to a different membership tier will pay the then-current standard rate for the new tier unless PGN agrees otherwise in writing.</p>
 
-      <h3 style={legalStyles.h3}>5.3 Annual Membership — Discount Terms</h3>
-      <p style={legalStyles.p}>The Inaugural Discount applies to one (1) Annual Membership transaction only. The first auto-renewal of an Annual Membership purchased at the discounted rate will be charged at the then-current standard rate. PGN will notify affected members of this rate change at least 14 days in advance of the renewal date.</p>
-
-      <h3 style={legalStyles.h3}>5.4 Discount Availability</h3>
-      <p style={legalStyles.p}>PGN reserves the right to discontinue the Inaugural Season Discount at any time. Once the discount period ends, new memberships will be offered at standard rates only.</p>
+      <h3 style={legalStyles.h3}>5.3 Discount Availability</h3>
+      <p style={legalStyles.p}>The Inaugural Season Discount is available on new memberships purchased on or before 11:59 PM Eastern Time on December 31, 2026. Memberships purchased after that time will be offered at standard rates only. The Founding Member rate is personal to the member and may not be transferred.</p>
       <div style={legalStyles.divider}/>
 
       <h2 style={legalStyles.h2}>6. Referral Program</h2>
