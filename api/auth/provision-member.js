@@ -21,8 +21,25 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 
-  const { contactId, email, firstName, lastName } = req.body;
-  if (!contactId || !email) return res.status(400).json({ error: 'contactId and email required' });
+  // GHL's standard Webhook action sends contact fields at the top level in
+  // snake_case (contact_id, email, first_name, last_name) and nests any
+  // "Custom Data" key/value pairs under body.customData. Accept all shapes.
+  let body = req.body || {};
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body); } catch { body = {}; }
+  }
+  const custom = body.customData || {};
+  const pick = (...vals) => vals.find(v => typeof v === 'string' && v.trim() !== '');
+
+  const contactId = pick(custom.contactId, body.contactId, body.contact_id, body.contact?.id, custom.id);
+  const email = pick(custom.email, body.email, body.contact?.email);
+  const firstName = pick(custom.firstName, body.firstName, body.first_name) || '';
+  const lastName = pick(custom.lastName, body.lastName, body.last_name) || '';
+
+  if (!contactId || !email) {
+    console.error('provision-member: missing fields', { keys: Object.keys(body), customKeys: Object.keys(custom) });
+    return res.status(400).json({ error: 'contactId and email required' });
+  }
 
   const normalizedEmail = email.toLowerCase().trim();
 
@@ -31,7 +48,7 @@ module.exports = async function handler(req, res) {
     .from('users')
     .select('id, password_hash')
     .eq('email', normalizedEmail)
-    .single();
+    .maybeSingle();
 
   if (existing?.password_hash) {
     // Member already has a password — just ensure contactId is current
